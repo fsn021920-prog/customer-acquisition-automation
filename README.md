@@ -26,6 +26,28 @@ Web search and, if you want publishing later, the official API credentials for t
 
 Leads must come from public pages. Drafts are AI-assisted; you are the sender. Do not scrape private contacts. Do not invent prices, gifts, or reviews.
 
+## Full version
+
+This repo is the free lite skill: the core loop (collect → write → approve) only.
+
+The full version on Agensi adds:
+
+- The complete 5-layer pipeline including publish logging and next-day feedback tracking
+- Channel-native copy template library (Reddit posts/comments, X threads, outreach DMs, competitor replies)
+- Daily approval queue formats (≤10 minutes/day)
+- Ready-made CSV templates for lead pool, approval log, publish log, and feedback log
+- Compliance rules reference (anti-spam, platform ToS, ad law)
+
+Get it on Agensi: `<AGENSI_SKILL_URL>` — $5.99 one-time, includes future updates.
+
+## More from the same creator
+
+- [ZeroUploadPDF](https://www.zerouploadpdf.dev) — private PDF upload and sharing
+- [NoteSpark](https://notespark.dev) — AI note-taking
+- [TokSpark](https://tokspark.dev) — content research for AI video
+
+⭐ Star this repo if it saved you time — it helps other creators find it.
+
 ## License
 
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commercial use is allowed. Credit the source and keep derivatives under the same license.
