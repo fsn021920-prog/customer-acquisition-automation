@@ -105,5 +105,5 @@ GitHub repository content: CC BY-SA 4.0. ClawHub distribution: MIT-0 per ClawHub
 
 ## Related skills & ecosystem
 
-Companion free skills: virtual-try-on & weekly-topic-library-generator (ClawHub).
-From the notespark.dev / tokspark.dev / zerouploadpdf.dev tool family.
+Companion free skills: [virtual-try-on](https://clawhub.ai/fsn021920-prog/skills/virtual-try-on) & [weekly-topic-library-generator](https://clawhub.ai/fsn021920-prog/skills/weekly-topic-library-generator) (free on ClawHub).
+From the [notespark.dev](https://notespark.dev) / [tokspark.dev](https://tokspark.dev) / [zerouploadpdf.dev](https://zerouploadpdf.dev) tool family.
