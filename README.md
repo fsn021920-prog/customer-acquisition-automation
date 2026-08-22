@@ -38,7 +38,9 @@ The full version on Agensi adds:
 - Ready-made CSV templates for lead pool, approval log, publish log, and feedback log
 - Compliance rules reference (anti-spam, platform ToS, ad law)
 
-Get it on Agensi: `<AGENSI_SKILL_URL>` — $5.99 one-time, includes future updates.
+Get it on ClawHub: https://clawhub.ai/fsn021920-prog/skills/customer-acquisition-automation
+
+Full version coming soon on Agensi — $5.99 one-time, includes future updates.
 
 ## More from the same creator
 
