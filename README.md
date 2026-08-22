@@ -40,7 +40,7 @@ The full version on Agensi adds:
 
 Get it on ClawHub: https://clawhub.ai/fsn021920-prog/skills/customer-acquisition-automation
 
-Full version coming soon on Agensi — $5.99 one-time, includes future updates.
+Full version coming soon on Agensi.
 
 ## More from the same creator
 
@@ -52,7 +52,7 @@ Full version coming soon on Agensi — $5.99 one-time, includes future updates.
 
 ## License
 
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commercial use is allowed. Credit the source and keep derivatives under the same license.
+GitHub repository content: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Skills published on ClawHub are MIT-0 per ClawHub's published-skill license policy.
 
 ## Version
 

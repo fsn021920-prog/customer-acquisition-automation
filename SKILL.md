@@ -1,6 +1,9 @@
 ---
 name: customer-acquisition-automation
 description: Customer-acquisition desk for indie tools. Collects public pain-point leads from Reddit, X, and public competitor threads, writes channel-native drafts, and builds a human approval queue. Does not post until the user confirms. Use when the user says run acquisition, today's acquisition, start the acquisition pipeline, collect promo leads, or draft outreach.
+metadata:
+  openclaw:
+    homepage: https://github.com/fsn021920-prog/customer-acquisition-automation
 ---
 
 # Customer Acquisition Automation
@@ -98,4 +101,9 @@ If the user pastes public metrics (upvotes, replies), append `references/feedbac
 
 ## License
 
-CC BY-SA 4.0. Commercial use allowed. Credit the author and share derivatives under the same license.
+GitHub repository content: CC BY-SA 4.0. ClawHub distribution: MIT-0 per ClawHub policy.
+
+## Related skills & ecosystem
+
+Companion free skills: virtual-try-on & weekly-topic-library-generator (ClawHub).
+From the notespark.dev / tokspark.dev / zerouploadpdf.dev tool family.
