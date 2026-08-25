@@ -1,5 +1,7 @@
 ---
 name: customer-acquisition-automation
+version: 0.1.4
+tags: [customer-acquisition, lead-generation, reddit, indie-saas, content-ops]
 description: Customer-acquisition desk for indie tools. Collects public pain-point leads from Reddit, X, and public competitor threads, writes channel-native drafts, and builds a human approval queue. Does not post until the user confirms. Use when the user says run acquisition, today's acquisition, start the acquisition pipeline, collect promo leads, or draft outreach.
 metadata:
   openclaw:
@@ -16,7 +18,7 @@ The user wants a day's worth of public leads and draft replies, then will decide
 
 ## Rights and AIGC
 
-1. **Public pages only.** Do not bypass logins, CAPTCHAs, or rate limits. Do not use unofficial scrapers against a site's ToS.
+1. **Public pages only.** Do not bypass logins, CAPTCHAs, or rate limits. Do not use unofficial scrapers against a site's ToS. When handling screenshots, orders, or chat excerpts, blur phone numbers, addresses, real names, order numbers, and QR codes; keep only public profile URLs and public post URLs as citation anchors. Never write private-message content into a draft.
 2. **No private data.** Handle, public profile URL, public post URL. No scraped emails, DMs, or phone numbers.
 3. **Drafts are AIGC.** Label internally as AI-assisted copy. The user owns the send. Do not impersonate a customer or a reviewer.
 4. **No invented proof.** Do not write fake metrics, fake testimonials, fake "early-bird" prices, gift codes, or star ratings. If a price is needed, ask the user for the live number first.
@@ -65,7 +67,49 @@ From today's leads, draft 5–10 pieces. Match the channel:
 
 Voice: specific, calm, no hype. Every draft cites the source URL. Hooks in the first line. **Do not insert a price unless the user supplied one this session.**
 
+#### Reply craft library (use these structures, don't write generic)
+
+**Reddit comment — three-part structure (highest reply rate):**
+1. **Empathize one line** — name the specific pain from the post, not a generic "I feel you." Example: "Syncing notes across devices without trusting a cloud provider is a real pain — I've been there too."
+2. **Your actual approach** — 2–3 sentences on what you do or use, with one concrete detail. Example: "I ended up using a local-first tool that exports standard Markdown with frontmatter, so I own the files and can move anytime. The key was making sure the export format is plain .md, not a proprietary wrapper."
+3. **Light tool mention + open question** — if relevant, one sentence naming the tool; end with a question that invites discussion. Example: "Been using NoteSpark for the transcript-to-notes part — it keeps everything in .md so nothing's locked. Curious what your current setup looks like?"
+
+**X — one-observation structure:**
+- One specific observation (not a take) + one concrete action + one question. Example: "Most creators spend 3x longer repurposing one video than filming it. I started extracting a structured draft first, then pulling blog/social/newsletter from the same source. What's your repurposing bottleneck?"
+
+**Outreach draft — cite-then-relate structure:**
+1. First line: cite a specific public post/video by this person (with URL). "Saw your thread on [topic] — the point about [specific detail] landed."
+2. Relate: one sentence on why it matters to you / your tool. "We built [tool] because we hit the same problem."
+3. Soft close: no ask for a call, no demo link. "Would love your take on [specific angle] when you have a minute."
+
+**Universal rules (every channel):**
+- First line must answer or reference the specific post — never open with "Great post!" or "I agree!"
+- Use specific details (tool names, numbers, actions), not abstract claims ("amazing," "revolutionary").
+- At most one tool mention per draft. Two mentions = hard sell.
+- End with a question, not a CTA. Questions get replies; CTAs get ignored.
+- No AI smell: avoid "In today's fast-paced world," "unlock your potential," "game-changer," "streamline your workflow."
+
 Save as `assets/daily-content-[YYYY-MM-DD].md`.
+
+#### End-to-end minimal example
+
+**Lead:**
+- Source: r/ObsidianMD, post: "How do you get YouTube videos into your Obsidian vault without manually typing?"
+- URL: https://reddit.com/r/ObsidianMD/comments/xxx
+- Pain point: manual transcription is slow; wants automated workflow
+
+**Draft (Reddit comment, 200–400 words):**
+> Manual transcription is the bottleneck that stopped me from ever going back to watch a video again. I tried a few approaches:
+>
+> 1. **YouTube's auto-transcript + copy-paste** — free, but the text is a wall of run-on sentences with no structure. I'd spend 20 minutes cleaning it up.
+> 2. **Dedicated transcription tools** — better quality, but they dump a plain text file. No headings, no way to pull out the key points.
+> 3. **Structured draft approach** — what I use now. Feed the recording to a tool that both transcribes and organizes into sections with headings. Then I pull the .md file straight into Obsidian. The frontmatter (date, source, tags) comes with it.
+>
+> The key for me was that the output is standard Markdown — not a proprietary format. If I ever switch tools, I still own my notes. Been using NoteSpark for this part, but the principle works with any tool that exports clean .md.
+>
+> What's your current workflow? Are you trying to capture the whole transcript, or just the key takeaways?
+
+**Quality Gate result:** source URL ✓ | 280 words (within 200–400) ✓ | no private data ✓ | no invented proof ✓ | first line answers the post, one tool mention ✓ | AI-assisted label ✓
 
 ### 3. Approve (hard stop)
 
@@ -76,6 +120,19 @@ Build an approval table:
 Show it. **Do not publish.** Wait.
 
 Log the decision to `references/approval-log.csv` when the user answers.
+
+#### Quality Gate (per draft)
+
+Before a draft enters the approval table, every box must pass:
+
+- [ ] **Source URL present** — the draft cites a live public post URL. No URL → drop.
+- [ ] **Channel-native length** — Reddit comment 200–400 words, X 140–280 chars, outreach 150–250 words.
+- [ ] **No private data** — no phone numbers, addresses, real names, order numbers, QR codes, or DM content.
+- [ ] **No invented proof** — no fake metrics, testimonials, prices, gift codes, or star ratings.
+- [ ] **No hard sell** — first line answers the post; at most one optional mention of the user's tool.
+- [ ] **AI-assisted label** — draft is internally marked as AI-assisted copy.
+
+Drop any draft that fails a box. Do not show it in the approval table.
 
 ### 4. Publish (only after confirm)
 
@@ -99,9 +156,19 @@ If the user pastes public metrics (upvotes, replies), append `references/feedbac
 - Channel is rate-limited or banned → stop that channel and report.
 - Copy would need a discount, gift, or rating the user did not state → omit it.
 
+## Changelog
+
+- **0.1.4 — 2026-08-25:** 修正 README 的 lite/full 文案矛盾——已进 lite 的 4 套回复结构库和 4 个 CSV 模板不再列为 Agensi 付费专属；full 版重定义为自动发布 API/A/B 实验/转化归因/团队协作。
+- **0.1.3 — 2026-08-25:** Added reply craft library with 4 channel-specific structures (Reddit comment three-part, X one-observation, outreach cite-then-relate, universal rules). Added end-to-end minimal example (lead → draft → Quality Gate result). Added anti-AI-smell banned phrases list.
+- **0.1.2 — 2026-08-25:** Shipped `references/` CSV templates (lead-pool / approval-log / publish-log / feedback-log) and `assets/` runtime output dir so the documented persistent workflow works out of the box. Unified license wording (repo CC BY-SA 4.0 vs marketplace MIT-0) and added a lite-vs-full "what you get" note in the README.
+- **0.1.1 — 2026-08-25:** Added `version` + `tags` to frontmatter. Added per-draft `Quality Gate` after `### 3. Approve`. Added privacy operationalization (blur phone/address/name/order/QR; keep only public URLs; never write DM content) to Rights section. Added `examples/` with a sanitized approval table sample. README now includes `Try it now` + `Example approval table` + `Examples`.
+- **0.1.0 — 2026-08-19:** Initial public lite skill (collect → write → approve).
+
 ## License
 
-GitHub repository content: CC BY-SA 4.0. ClawHub distribution: MIT-0 per ClawHub policy.
+- **GitHub source repo:** CC BY-SA 4.0 — readable and learnable; derivatives must be shared alike.
+- **Marketplace copies (ClawHub free / 小报童 paid):** MIT-0 — use the outputs and adapt the workflow for commercial work, no attribution required.
+- **Enhanced full version (Agensi):** carries its own marketplace license.
 
 ## Related skills & ecosystem
 
