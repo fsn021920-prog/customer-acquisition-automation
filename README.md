@@ -8,7 +8,7 @@ Typical loop: public leads → channel-native drafts → you confirm → you (or
 
 - **ClawHub (free)** and **小报童 (¥19.9)** ship the *same* lite skill content found in this repo: the core collect → write → approve loop, **4 channel-native reply structures (Reddit three-part / X one-observation / outreach cite-then-relate / universal rules)**, anti-AI-smell guardrails, an end-to-end worked example, and **4 CSV templates (lead-pool / approval-log / publish-log / feedback-log)** in `references/`.
 - **Agensi (full version, coming soon)** adds: auto-publish API integration, A/B copy testing, conversion attribution, team collaboration (multi-reviewer approval), and a compliance rules reference.
-- **License:** the GitHub source repo is CC BY-SA 4.0 (readable/learnable); the ClawHub and 小报童 copies are MIT-0 (commercial use OK, no attribution required).
+- **License:** Source-available EULA v1.0 — all rights reserved. Personal non-commercial use only. Commercial use / redistribution / sublicensing PROHIBITED without written authorization. [著作权人] 占位未填 — 禁止 push.
 
 ## Install
 
@@ -78,9 +78,8 @@ A sanitized approval table sample (4 fictional rows, AI-generated): [approval-ta
 
 ## License
 
-- **GitHub source repo:** CC BY-SA 4.0 — readable and learnable; derivatives must be shared alike.
-- **Marketplace copies (ClawHub free / 小报童 paid):** MIT-0 — use the outputs and adapt the workflow for commercial work, no attribution required.
-- **Enhanced full version (Agensi):** carries its own marketplace license.
+- **Source-available EULA v1.0:** All rights reserved. Personal non-commercial use (read, study, run, modify for own use) is permitted. Commercial use, redistribution, and sublicensing are **PROHIBITED** without explicit written authorization from the copyright holder. See LICENSE file for full terms.
+- **[著作权人] 占位未填 — 禁止 push 至实际权利主体替换。**
 
 ## Version
 
@@ -95,7 +94,7 @@ A sanitized approval table sample (4 fictional rows, AI-generated): [approval-ta
 customer-acquisition-automation/
 ├── SKILL.md          # main skill definition (5-step pipeline + quality gate)
 ├── README.md         # install + usage + examples
-├── LICENSE           # CC BY-SA 4.0 (repo) / MIT-0 (marketplace)
+├── LICENSE           # Source-available EULA v1.0 (all rights reserved, commercial use prohibited)
 ├── .gitignore
 ├── references/       # runtime CSV templates (lead-pool / approval-log / publish-log / feedback-log)
 ├── assets/           # runtime output dir (daily-content-[date].md)
